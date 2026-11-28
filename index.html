@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f7d8c">
+<title>قبل الكلمة</title>
+<meta name="description" content="قبل الكلمة: تقييم وتدريب مهارات التواصل قبل الكلام، ١٦ جلسة.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/vendor/cairo.css">
+<link rel="stylesheet" href="assets/flow-ui.css">
+<link rel="stylesheet" href="assets/parent-gate.css">
+<link rel="stylesheet" href="assets/intervention.css">
+<link rel="stylesheet" href="assets/bw.css">
+<link rel="stylesheet" href="assets/suite-footer.css">
+<script defer src="assets/parent-gate.js"></script>
+<script defer src="assets/accounts.js"></script>
+<script defer src="assets/bw-progress.js"></script>
+<script defer src="assets/bw-art.js"></script>
+<script defer src="assets/bw-plan.js"></script>
+<script defer src="assets/intervention-goals.js"></script>
+<script defer src="assets/intervention.js"></script>
+<script defer src="assets/speech-sync.js" data-app="bw"></script>
+<script defer src="assets/speech-entry.js" data-app="bw"></script>
+<script defer src="assets/bw-app.js"></script>
+<script defer src="assets/suite-footer.js" data-home-go="#bw-home" data-tabs='[{"label":"الألعاب","icon":"games","go":"#bw-games"},{"label":"الطفل","icon":"child","go":"#bw-accounts","parent":false}]' data-tools='[data-open-plan],#bw-report,[data-speech-sync]'></script>
+<script defer src="assets/pwa.js"></script>
+</head>
+<body>
+<header class="bw-head">
+  <img src="icons/icon-192.png" alt="" class="bw-head-logo">
+  <b class="bw-head-title">قبل الكلمة</b>
+  <span id="bw-head-child" class="bw-head-child"></span>
+  <span class="bw-head-tools">
+    <button type="button" id="bw-home" aria-label="الرئيسية" hidden></button>
+    <button type="button" id="bw-games" aria-label="الألعاب" hidden></button>
+    <button type="button" id="bw-accounts" data-suite-control="profile" aria-label="حسابات الأطفال" hidden></button>
+    <button type="button" id="bw-report" class="bw-icon" aria-label="تقرير الطفل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M10 20V4M15 20v-7M20 20v-4"/></svg></button>
+    <button type="button" class="bw-icon" data-open-plan hidden aria-haspopup="dialog" aria-label="خطة التدخل" title="خطة التدخل"></button>
+    <button type="button" class="bw-icon" data-therapist aria-pressed="false" aria-haspopup="dialog" aria-label="وضع المعالج" title="وضع المعالج"></button>
+  </span>
+</header>
+<main id="bw-main" tabindex="-1"></main>
+<p id="bw-toast" class="bw-toast" role="status" hidden></p>
+<dialog id="bw-child-dialog" class="suite-account-dialog" aria-labelledby="bw-child-title"><div class="account-head"><h2 id="bw-child-title">حسابات الأطفال</h2><div class="account-head-tools"><button type="button" data-close aria-label="إغلاق" title="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><form class="account-add"><label for="bw-child-name">فتح أو إضافة طفل</label><div class="account-add-row"><input id="bw-child-name" name="name" autocomplete="off" maxlength="60" required dir="auto" placeholder="اسم الطفل"><button type="submit">دخول / إضافة</button></div></form><div id="bw-saved-children"></div></dialog>
+<noscript><p>يرجى تفعيل JavaScript.</p></noscript>
+</body>
+</html>

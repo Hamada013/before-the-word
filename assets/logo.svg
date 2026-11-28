@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="قبل الكلمة">
+  <rect width="512" height="512" rx="112" fill="#2f7d8c"/>
+  <circle cx="400" cy="110" r="120" fill="#3a8e9e"/>
+  <!-- speech bubble -->
+  <path d="M256 104c-100 0-176 62-176 140 0 44 24 83 62 109l-14 63c-2 9 8 16 16 11l70-40c13 3 27 4 42 4 100 0 176-62 176-147S356 104 256 104z" fill="#ffffff"/>
+  <!-- babble: three rising dots -->
+  <circle cx="178" cy="270" r="30" fill="#f2b544"/>
+  <circle cx="256" cy="242" r="34" fill="#e4574a"/>
+  <circle cx="338" cy="208" r="38" fill="#2f7d8c"/>
+</svg>
