@@ -33,6 +33,8 @@
         bw: () => clone(active()?.bw || { sessions: {}, home: [] }),
         saveSession: session => mine(bw => { bw.sessions ||= {}; bw.sessions[session.n] = clone(session); }),
         clearSession: n => mine(bw => { delete bw.sessions?.[n]; }),
+        // 2026-12-01: the therapist's quick check before sessions 6, 10 and 14 ({ probes, date }).
+        saveCheck: (n, check) => mine(bw => { (bw.checks ||= {})[n] = clone(check); }),
         logHome: entry => mine(bw => { (bw.home ||= []).push({ ...entry, date: new Date().toISOString() }); }),
         intervention: () => clone(active()?.bw?.intervention || null),
         saveIntervention: plan => mine(bw => { bw.intervention = clone(plan); }),

@@ -53,7 +53,24 @@
     }
     const contact = () => `<p class="bw-contact"><a href="mailto:slp.ahmadghanem@gmail.com" dir="ltr">slp.ahmadghanem@gmail.com</a></p>`;
     const avatar = child => { const a = window.SuiteAccounts?.avatarFor?.(child); return a ? `<span class="bw-avatar">${a.outerHTML}</span>` : ''; };
-    function open(n) { if (PLAN.isAssessment(n)) assess(n); else runSession(n, {}); }
+    function open(n) { if (PLAN.isAssessment(n)) assess(n); else if (PLAN.CHECK_AT.includes(n) && scoring() && !P.bw().checks?.[n]) quickCheck(n); else runSession(n, {}); }
+    // 2026-12-01: the therapist's quick check (✓ ◐ ✗) on the skills of the last 4 sessions, then the session starts.
+    function quickCheck(n) {
+        document.body.dataset.view = 'assess';
+        const list = PLAN.checkProbes(n), probes = {}; let i = 0;
+        const draw = () => {
+            const [id, skill, text] = list[i], info = PLAN.SKILL[skill];
+            main.innerHTML = `<section class="bw-stage">
+                ${bar(i, list.length, 'فحص سريع')}
+                <div class="bw-probe"><div class="bw-probe-art">${probeArt(skill)}</div><p class="bw-skill">${info.name}</p><h2>${text}</h2></div>
+                ${scoreRow(probes[id])}
+                <div class="bw-nav"><button type="button" data-back ${i ? '' : 'disabled'}>السابق</button><button type="button" data-quit>إنهاء</button></div></section>`;
+            main.querySelectorAll('[data-score]').forEach(b => b.onclick = () => { probes[id] = Number(b.dataset.score); sound.soft(); if (++i < list.length) draw(); else { P.saveCheck(n, { probes, date: new Date().toISOString() }); runSession(n, {}); } });
+            main.querySelector('[data-back]').onclick = () => { i--; draw(); };
+            main.querySelector('[data-quit]').onclick = () => home();
+        };
+        draw();
+    }
 
     // ---- Assessment (sessions 1 and 16): 14 probes, therapist only ----
     function assess(n) {

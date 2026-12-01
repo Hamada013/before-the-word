@@ -131,3 +131,11 @@ main{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-rig
 .tag.g{background:#e3f4ea;color:var(--good)}.tag.r{background:#fbe7e5;color:var(--bad)}
 .bw-rule{color:var(--muted);font-size:14px}
 @media (min-width:700px){.bw-map{grid-template-columns:repeat(8,1fr)}.bw-tiles{grid-template-columns:repeat(4,1fr)}}
+
+/* 2026-12-01 (suite model): footer on the home screen only; parents never see accounts, reports or the plan;
+   no visible scroll bars; the check screen is the same as the assessment's. */
+body[data-view]:not([data-view="home"]) .suite-footer{display:none}
+[data-suite-menu]{display:none!important}
+body.speech-parent :is(#bw-accounts,#bw-report,[data-open-plan]){display:none!important}
+*{scrollbar-width:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
