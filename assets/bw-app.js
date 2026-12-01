@@ -101,7 +101,7 @@
         const finishAll = early => {
             stopMic(); const minutes = Math.max(1, Math.round((Date.now() - started) / 6e4));
             if (atHome || !scoring()) P.logHome({ minutes, from: n });
-            else P.saveSession({ n, date: new Date().toISOString(), minutes, blocks: results, early: !!early });
+            else P.saveSession({ n, date: new Date().toISOString(), minutes, blocks: results, early: !!early, by: parent() ? 'parents' : 'therapist' });
             celebrate(atHome || !scoring() ? 'أحسنت! انتهى التدريب' : `انتهت الجلسة ${ar(n)}`, home);
         };
         const nextBlock = () => {
@@ -258,6 +258,10 @@
             <p class="bw-rule">التحقق: ٨٠٪ أو أكثر.</p><button type="button" class="bw-go" data-plan>خطة التدخل</button>`;
         d.querySelector('[data-close]').onclick = () => d.close();
         d.querySelector('[data-plan]').onclick = () => { d.close(); window.InterventionPlan?.open(); };
+        // 2026-12-01: goals achieved, day-by-day chart and day log with who ran each session (report-extras.js).
+        if (window.ReportExtras) { const sessions = Object.values(bw.sessions || {}).filter(x => x?.date && !x.skipped).map(x => ({ date: x.date, source: 'session', kind: 'assessment', by: x.by, records: (x.blocks || []).flatMap(b => (b.trials || []).map((t, i) => ({ key: b.skill + i, domain: 'skills', correct: Number(t) || 0, total: 2 }))) }));
+            const box = document.createElement('div'); box.className = 'rx-wrap'; box.append(...window.ReportExtras.sections({ sessions, names: { session: 'جلسة' }, unit: ['محاولة', 'محاولات'], goals: scoring() ? window.InterventionGoals : null, progress: scoring() ? window.InterventionGoals?.APP?.progress?.() : null, domains: { skills: { label: 'المهارات', color: '#0ea5e9' } } }));
+            d.querySelector('.bw-rule').before(box); }
         d.addEventListener('close', () => d.remove()); document.body.append(d); d.showModal();
     }
 
