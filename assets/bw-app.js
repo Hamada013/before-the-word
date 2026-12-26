@@ -47,7 +47,7 @@
         </section>${contact()}`;
         $('#bw-start') && ($('#bw-start').onclick = () => finished ? report() : open(now));
         $('#bw-home-practice') && ($('#bw-home-practice').onclick = () => runSession(Math.max(2, Math.min(PLAN.TOTAL - 1, now - 1)), { home: true }));
-        main.querySelectorAll('[data-session]').forEach(b => b.onclick = () => { if (scoring()) open(Number(b.dataset.session)); else toast('اختيار الجلسات للمعالج فقط.'); });
+        main.querySelectorAll('[data-session]').forEach(b => b.onclick = () => { if (scoring()) open(Number(b.dataset.session)); else toast(parent() ? 'تُفتح الجلسات بالترتيب، واحدة بعد الأخرى.' : 'اختيار الجلسات للمعالج فقط.'); });
         main.querySelector('[data-act=repeat]')?.addEventListener('click', () => { const last = Math.max(1, now - (bw.sessions?.[now]?.date ? 0 : 1)); open(last); });
         main.querySelector('[data-act=skip]')?.addEventListener('click', () => { if (now < PLAN.TOTAL) { P.saveSession({ n: now, date: new Date().toISOString(), skipped: true, blocks: [], minutes: 0 }); home(); } });
     }
