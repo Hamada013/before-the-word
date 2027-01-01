@@ -1,0 +1,32 @@
+/* The course, the goals and the road without a browser. node tests/model.cjs */
+const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), A = path.join(__dirname, '../assets'), read = f => fs.readFileSync(`${A}/${f}`, 'utf8'), KEY = 'before-word-children-v1';
+function app(lang, child) { // the files of the app in one language, with one child
+    const saved = new Map([[KEY, JSON.stringify({ schema: 1, active: 'k', children: [{ id: 'k', name: 'x', level: 'easy', bw: { sessions: {}, home: [] }, ...child }] })]]), w = { AppLang: lang && { lang }, localStorage: { getItem: k => saved.get(k) ?? null, setItem: (k, v) => saved.set(k, v) } }; w.window = w.globalThis = w;
+    for (const f of ['course', 'store', 'intervention-goals', 'plan-auto', 'road']) if (lang || f === 'intervention-goals') new Function('globalThis', 'window', 'localStorage', 'module', read(f + '.js'))(w, w, w.localStorage, undefined); return w;
+}
+const ago = n => new Date(Date.now() - n * 864e5).toISOString();
+for (const lang of ['ar', 'en']) {
+    const w = app(lang), C = w.COURSES[lang], G = w.InterventionGoals; assert.equal(C.stations.length, 8); assert.deepEqual(C.stations.map(s => [s.id, s.name]), G.ROWS.map(r => [r[0], r[lang === 'en' ? 2 : 1]])); assert.equal(C.days.length, 24); assert.equal(C.test.length, 16);
+    const img = p => assert.ok(fs.existsSync(`${A}/img/${p}.webp`), 'no picture ' + p), snd = s => assert.ok(fs.existsSync(`${A}/snd/${lang}/${s}.m4a`), 'no recording ' + s), ids = new Set(G.ROWS.map(r => r[0]));
+    for (const [id, , , days] of G.ROWS) assert.equal(C.days.filter(d => d.station === id).length, days, lang + id);
+    for (const s of C.stations) { img(s.pic); assert.ok(s.keys.length && s.keys.every(k => C.keys[k]) && s.goal && s.home, s.id); } for (const [k, g] of Object.entries(C.room)) { img(g.pic); snd('room-' + k); assert.ok(ids.has(g.s) && g.steps.length === 3 && g.need, k); } for (const [k, g] of Object.entries(C.phone)) { img(g.pic); assert.ok(ids.has(g.s) && g.tell, k); }
+    for (const g of ['copy', 'sign']) for (const [k, x] of Object.entries(C[g])) { img(x[1]); snd(`${g}-${k}`); } C.toys.forEach(img); Object.values(C.pics).forEach(img); C.test.forEach(t => assert.ok(ids.has(t[0]) && t[2]));
+    for (const d of C.days) { assert.ok(d.games.length && d.games.every(g => (g[0] === '*' ? C.phone[g.slice(1)] : C.room[g])?.s === d.station), d.id); }
+    for (const m of read('app.js').matchAll(/line\(r, '([a-z]+)'\)/g)) snd(`line-${m[1]}`); snd('station'); snd('line-end'); for (const p of lang === 'en' ? [1, 2, 3, 4, 5, 6, 7] : [1, 4, 5, 7, 8, '2-boy', '2-girl', '6-boy', '6-girl', '10-boy', '10-girl']) snd('praise-' + p);
+    // The road: a passed day opens the next one; a day tried on three days gives way to the next; a finished plan brings the next plan.
+    const P = w.BeforeProgress, R = w.BeforeRoad, pre = lang === 'en' ? 'en-' : '', done = (day, n, v) => P.saveSession({ id: day + n, date: ago(n), mode: 'road', by: 'therapist', ...(lang === 'en' ? { lang } : {}), day, done: true, records: v.map(v => ({ s: day.replace(/-\d$/, ''), g: '*peek', k: ['eye'], v })) });
+    w.PlanAuto.run(); assert.deepEqual(P.intervention().goals.map(g => g.id), ['look', 'ask', 'copy'].map(x => pre + x)); assert.equal(R.now().next, 'look-1'); done('look-1', 9, [2, 2, 2, 1, 1]); assert.equal(R.now().next, 'look-2'); for (const n of [8, 7, 6]) done('look-2', n, [1, 1, 1, 0]); assert.equal(R.now().next, 'look-3');
+    done('look-2', 5, [2, 2, 2]); done('look-3', 5, [2, 2, 2]); assert.equal(R.now().id, 'ask'); w.PlanAuto.run(); assert.ok(P.intervention().goals[0].achieved);
+    for (const d of C.days.filter(d => ['ask', 'copy'].includes(d.station))) done(d.id, 1, [2, 2, 2, 2]); w.PlanAuto.run(); assert.ok(P.intervention().goals.some(g => g.id === pre + 'turns')); assert.equal(R.now().id, 'turns');
+}
+// Both languages of one child stay apart in the app and are both on the clinic board; what the old app saved lives on.
+const block = (skill, trials) => ({ skill, trials }), child = { bw: { sessions: { 1: { date: ago(9), by: 'therapist', blocks: [block('A', [2, 2, 1, 1]), block('B', [0, 1, 1])] }, 2: { date: ago(8), blocks: [block('A', [2, 2, 2])] }, 3: { date: ago(7), skipped: true, blocks: [block('G', [2, 2, 2])] }, 4: { date: ago(6), home: true, blocks: [block('D', [2, 2, 2])] }, 5: { date: ago(5), probes: { A1: 2, F2: 1, G1: 0 } } }, checks: { 6: { date: ago(4), probes: { E1: 2 } } }, home: [],
+    intervention: { goals: [{ id: 'S1.1', rating: 80, achieved: ago(3) }, { id: 'S1.2', rating: 40 }, { id: 'S2.1', rating: 60 }, { id: 'S3.3', rating: 20 }] }, app: { sessions: [{ id: 'e', date: ago(1), lang: 'en', mode: 'road', day: 'ask-1', done: true, records: [{ s: 'ask', v: 0 }, { s: 'ask', v: 0 }, { s: 'ask', v: 0 }] }, { id: 'c', date: ago(1), mode: 'count', sec: 300, records: [], count: { eye: 1, hand: 2, voice: 0, mix: 1 } }] } } };
+const board = app(null).InterventionGoals, est = board.estimate(child), moved = board.migrate(child.bw.intervention.goals).goals; assert.deepEqual([est.look.percent, est.point.percent, est['en-ask'].percent, est.copy], [88, 33, 0, undefined]); assert.deepEqual(moved.map(g => [g.id, g.rating, !!g.achieved]), [['look', 40, false], ['point', null, false], ['daily-home', 20, false]]);
+assert.equal(board.sessions(child).length, 7); assert.deepEqual(app('en').InterventionGoals.sessions(child).map(s => s.id), ['e']); assert.equal(app('ar').InterventionGoals.sessions(child).length, 6);
+for (const G of [board, app('ar').InterventionGoals, app('en').InterventionGoals]) { const ids = G.GOALS.flatMap(g => g.short.map(s => s.id)); assert.equal(new Set(ids).size, ids.length); for (const g of G.GOALS) for (const s of g.sources) assert.ok(G.SOURCES[s], s); for (const p of G.PLANS) for (const id of p.goals) assert.ok(G.short(id), id); }
+// The shared English dictionary has no Arabic on its English side.
+const en = {}; new Function('globalThis', read('lang-en-data.js'))(en); assert.ok(en.EN_DATA.ui.length > 100 && [...en.EN_DATA.ui, ...en.EN_DATA.patterns].every(x => !/[\u0600-\u06ff]/.test(x[1])));
+// The app never links back to the website or the clinic boards.
+for (const f of ['../index.html', ...fs.readdirSync(A).filter(f => /\.(js|css)$/.test(f))]) assert.ok(!/speech-website|hamada013\.github\.io\/tools|assets\/site\/|tools\.html|(?:^|["'`/])(?:forms|resources)\.html|href="\.\.\//.test(read(f)), f + ' links back');
+console.log('ok model');
