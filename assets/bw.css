@@ -6,7 +6,7 @@ body{background:var(--bg);color:var(--ink);font-family:Cairo,"Geeza Pro",system-
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .bw-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 8px max(14px,env(safe-area-inset-left,0px));background:var(--card);border-bottom:1px solid var(--line)}
-.bw-head-logo{width:40px;height:40px;border-radius:12px}
+.bw-head-logo{width:40px;height:40px}
 .bw-head-title{font-size:19px;font-weight:800}
 .bw-head-child{margin-inline-start:auto;display:flex;align-items:center;gap:6px;font-weight:700;color:var(--muted)}
 .bw-avatar{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;overflow:hidden;border-radius:50%}.bw-avatar>*{width:100%!important;height:100%!important;min-width:0!important}.bw-avatar svg{width:100%;height:100%}
@@ -19,7 +19,7 @@ main{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-rig
 .bw-go{display:block;width:100%;min-height:62px;border:0;border-radius:20px;background:var(--teal);color:#fff;font-size:21px;font-weight:800;box-shadow:0 6px 0 #1f5c68}
 .bw-go:active{transform:translateY(3px);box-shadow:0 3px 0 #1f5c68}
 .bw-hero{text-align:center;padding:40px 0 10px;display:grid;gap:10px;justify-items:center}
-.bw-logo{width:120px;height:120px;border-radius:30px;box-shadow:0 10px 30px #1f2d3a22}
+.bw-logo{width:120px;height:120px}
 .bw-hero h1{margin:6px 0 0;font-size:34px}.bw-hero p{margin:0;color:var(--muted)}
 .bw-hero .bw-go{max-width:360px;margin-top:12px}
 .bw-home{display:grid;gap:14px}
